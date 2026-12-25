@@ -2,9 +2,9 @@
 
 A quantum random number generator that runs on real IBM Quantum hardware.
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Qiskit](https://img.shields.io/badge/Qiskit-6929C4?style=flat-square&logo=qiskit&logoColor=white)
-![License](https://img.shields.io/badge/license-Apache%202.0-6B7280?style=flat-square)
+![Python](https://img.shields.io/badge/Python-202020?style=flat-square&logo=python&logoColor=white)
+![Qiskit](https://img.shields.io/badge/Qiskit-202020?style=flat-square&logo=qiskit&logoColor=white)
+![License](https://img.shields.io/badge/license-Apache%202.0-202020?style=flat-square)
 
 An 8-qubit circuit made as companion code for a research paper on quantum computing and random number generation.
 
