@@ -1,28 +1,70 @@
-# Simple QRNG
+<div align="center">
 
-This is a simple Quantum Random Number Generator (QRNG) built to run on real IBM Quantum hardware. 
+# ⚛️ QRNG-1
 
-The main feature here is a **clever 8-qubit architecture** I designed to cancel out hardware imperfections. In real quantum computers, qubits aren't perfect—they often have a slight "bias" toward 0 or 1 during initialization. My circuit fixes this by flipping half of the qubits before they enter superposition, balancing out the final result.
+**A quantum random number generator running on real IBM Quantum hardware.**
 
-This program was made to accompany my research paper where I explain the basics of quantum computing and why QRNG matters for things like cyber security.
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Qiskit](https://img.shields.io/badge/Qiskit-6929C4?style=for-the-badge&logo=qiskit&logoColor=white)
+![IBM Quantum](https://img.shields.io/badge/IBM%20Quantum-052FAD?style=for-the-badge&logo=ibm&logoColor=white)
+![License](https://img.shields.io/badge/License-Apache%202.0-D22128?style=for-the-badge&logo=apache&logoColor=white)
 
-## How to use it
+</div>
 
-1. **Install Libraries:** Quantum libraries change fast, so make sure you have the latest `qiskit` and `qiskit-ibm-runtime` installed.
-2. **Setup:** Run `setup.py` first. You’ll need to paste in your **44-character API key** from the IBM Quantum platform to get access to the real machines.
-3. **Run:** 
-   - Use `simulator.py` if you want to test the code for free on your own computer.
-   - Use `main.py` when you're ready to run it on **real quantum hardware**.
+An 8-qubit circuit built for IBM Quantum hardware, made as companion code for a research paper on quantum computing and random number generation.
 
-##  Performance
-The script usually uses between **1000ms and 2000ms** of IBM runtime. 
+## 🧠 How it works
 
-Generating just one number is honestly pretty inefficient because of the overhead and queue times. However, the real power comes when you generate a lot of numbers at once—the runtime doesn't really increase much, making it way more practical for bulk generation.
+Real qubits have a slight bias toward `0` or `1` during initialization. The circuit applies X gates to the first four qubits and Hadamard gates to all eight, then measures the register:
 
-##  Circuit Architecture
-Below is the circuit layout that compensates for the slight initialization errors in the hardware.
+- The X gates balance the initialization bias across the register.
+- The Hadamard gates put each qubit into superposition.
+- The measured 8-bit result is converted to an integer from 0 to 100.
 
-<img width="692" height="625" alt="QRNG Architecture" src="https://github.com/user-attachments/assets/f9eb51ce-9c7e-4e0f-ad6d-58a006d1b4c2" />
+<p align="center">
+  <img width="692" height="625" alt="QRNG circuit architecture" src="https://github.com/user-attachments/assets/f9eb51ce-9c7e-4e0f-ad6d-58a006d1b4c2" />
+</p>
 
-##  License
-This project is open-source under the **Apache License 2.0**.
+## 📁 Files
+
+| File | Purpose |
+| --- | --- |
+| `setup.py` | Saves your IBM Quantum API key locally |
+| `main.py` | Runs the circuit on the least busy IBM Quantum backend |
+| `simulator.py` | Runs the same circuit locally with Aer and plots the result distribution |
+
+## 🚀 Getting started
+
+### 1. Install dependencies
+
+```sh
+pip install qiskit qiskit-ibm-runtime qiskit-aer matplotlib
+```
+
+### 2. Configure your IBM Quantum account
+
+Create an API key on the [IBM Quantum Platform](https://quantum.ibm.com/), paste it into `setup.py`, then run:
+
+```sh
+python setup.py
+```
+
+Do not commit your real API key.
+
+### 3. Run it
+
+```sh
+python main.py       # real IBM Quantum hardware
+python simulator.py  # local Aer simulator
+```
+
+`simulator.py` uses `display()` for the circuit diagram and histogram, so run it in Jupyter or a notebook environment.
+
+## 📝 Notes
+
+- `main.py` requests a single shot (`shotNum = 1`), so one run consumes roughly 1–2 seconds of IBM Quantum runtime plus queue time. Generating many numbers in a batch is far more efficient than one at a time, since the runtime overhead barely grows.
+- The raw 8-bit value is mapped to 0–100 with `round(value * 100 / 255)`.
+
+## 📄 License
+
+Apache License 2.0 — see [LICENSE](LICENSE).
